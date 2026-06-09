@@ -1,0 +1,13 @@
+name: cms-frontend-node-typescript-ssr
+
+services:
+  app:
+    container_name: cms-frontend-node-typescript-ssr
+    build: .
+    ports:
+      - "4008:4008"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    environment:
+      PORT: "4008"
+      API_BASE_URL: "${API_BASE_URL:-http://host.docker.internal:3008}"
