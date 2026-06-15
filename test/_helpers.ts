@@ -119,18 +119,6 @@ export async function startStack(): Promise<Stack> {
   };
 }
 
-function encodeOne(value: unknown): string {
-  if (value === null || value === undefined) return '';
-  if (typeof value === 'object') {
-    const obj = value as Record<string, unknown>;
-    if (obj.__ref) return '__needs_resolve__';
-    if (obj['@type'] === 'Language') return String(obj.alternateName || '');
-    return JSON.stringify(value);
-  }
-  if (typeof value === 'boolean') return value ? 'true' : 'false';
-  return String(value);
-}
-
 async function resolveRefs(stack: Stack, sample: Record<string, unknown>): Promise<Record<string, unknown>> {
   const resolved: Record<string, unknown> = {};
   for (const [key, value] of Object.entries(sample)) {
@@ -198,29 +186,6 @@ export async function seedWith(
   }
   const item: any = await r.json();
   return item.id;
-}
-
-export async function formBodyFor(stack: Stack, entityName: string): Promise<string> {
-  const sample = await resolveRefs(stack, SAMPLES[entityName]);
-  const sp = new URLSearchParams();
-  for (const [key, value] of Object.entries(sample)) {
-    if (Array.isArray(value)) {
-      for (const v of value) sp.append(key, encodeOne(v));
-    } else {
-      sp.append(key, encodeOne(value));
-    }
-  }
-  return sp.toString();
-}
-
-export async function frontendPostForm(stack: Stack, path: string, body: string): Promise<Response> {
-  const r = await fetch(stack.frontendBaseUrl + path, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-    body,
-    redirect: 'manual',
-  });
-  return r;
 }
 
 export async function frontendGet(stack: Stack, path: string): Promise<Response> {

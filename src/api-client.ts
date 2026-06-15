@@ -24,20 +24,9 @@ export interface ApiResult {
   etag: string | null;
 }
 
-async function request(
-  method: string,
-  path: string,
-  body?: unknown,
-  extraHeaders: Record<string, string> = {},
-): Promise<ApiResult> {
+async function request(method: string, path: string): Promise<ApiResult> {
   const url = new URL(path, API_BASE_URL);
-  const headers: Record<string, string> = { Accept: 'application/json', ...extraHeaders };
-  const init: RequestInit = { method, headers };
-  if (body !== undefined && body !== null) {
-    init.body = JSON.stringify(body);
-    headers['Content-Type'] = 'application/json';
-  }
-  const res = await fetch(url, init);
+  const res = await fetch(url, { method, headers: { Accept: 'application/json' } });
   const text = await res.text();
   let parsed: any = null;
   if (text) {
@@ -59,14 +48,5 @@ export const api = {
   },
   get(entity: string, id: string): Promise<ApiResult> {
     return request('GET', `/${pluralOf(entity)}/${encodeURIComponent(id)}`);
-  },
-  create(entity: string, payload: unknown): Promise<ApiResult> {
-    return request('POST', `/${pluralOf(entity)}`, payload);
-  },
-  update(entity: string, id: string, payload: unknown): Promise<ApiResult> {
-    return request('PUT', `/${pluralOf(entity)}/${encodeURIComponent(id)}`, payload);
-  },
-  remove(entity: string, id: string): Promise<ApiResult> {
-    return request('DELETE', `/${pluralOf(entity)}/${encodeURIComponent(id)}`);
   },
 };

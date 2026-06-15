@@ -1,6 +1,6 @@
 {
   "name": "cms-frontend-node-typescript-ssr",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Server-rendered schema.org-aligned CMS frontend in TypeScript on Node.js — no runtime dependencies.",
   "license": "MIT",
   "author": "Eric Binek",
