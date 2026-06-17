@@ -9,10 +9,16 @@ import * as BlogPostingList from './views/blog-posting/list.ts';
 import * as BlogPostingDetail from './views/blog-posting/detail.ts';
 import * as PersonList from './views/person/list.ts';
 import * as PersonDetail from './views/person/detail.ts';
+import * as OrganizationList from './views/organization/list.ts';
+import * as OrganizationDetail from './views/organization/detail.ts';
 import * as WebPageList from './views/web-page/list.ts';
 import * as WebPageDetail from './views/web-page/detail.ts';
 import * as ImageObjectList from './views/image-object/list.ts';
 import * as ImageObjectDetail from './views/image-object/detail.ts';
+import * as VideoObjectList from './views/video-object/list.ts';
+import * as VideoObjectDetail from './views/video-object/detail.ts';
+import * as AudioObjectList from './views/audio-object/list.ts';
+import * as AudioObjectDetail from './views/audio-object/detail.ts';
 import * as CategoryCodeList from './views/category-code/list.ts';
 import * as CategoryCodeDetail from './views/category-code/detail.ts';
 import * as CategoryCodeSetList from './views/category-code-set/list.ts';
@@ -25,6 +31,8 @@ import * as CommentList from './views/comment/list.ts';
 import * as CommentDetail from './views/comment/detail.ts';
 import * as WebSiteList from './views/web-site/list.ts';
 import * as WebSiteDetail from './views/web-site/detail.ts';
+import * as SiteNavigationElementList from './views/site-navigation-element/list.ts';
+import * as SiteNavigationElementDetail from './views/site-navigation-element/detail.ts';
 
 interface ListView {
   render(opts: { url: URL }): Promise<PageResult>;
@@ -53,10 +61,16 @@ const ENTITY_ROUTES: EntityRoute[] = [
     views: { list: BlogPostingList, detail: BlogPostingDetail } },
   { entity: "Person", plural: "persons",
     views: { list: PersonList, detail: PersonDetail } },
+  { entity: "Organization", plural: "organizations",
+    views: { list: OrganizationList, detail: OrganizationDetail } },
   { entity: "WebPage", plural: "web-pages",
     views: { list: WebPageList, detail: WebPageDetail } },
   { entity: "ImageObject", plural: "image-objects",
     views: { list: ImageObjectList, detail: ImageObjectDetail } },
+  { entity: "VideoObject", plural: "video-objects",
+    views: { list: VideoObjectList, detail: VideoObjectDetail } },
+  { entity: "AudioObject", plural: "audio-objects",
+    views: { list: AudioObjectList, detail: AudioObjectDetail } },
   { entity: "CategoryCode", plural: "category-codes",
     views: { list: CategoryCodeList, detail: CategoryCodeDetail } },
   { entity: "CategoryCodeSet", plural: "category-code-sets",
@@ -69,6 +83,8 @@ const ENTITY_ROUTES: EntityRoute[] = [
     views: { list: CommentList, detail: CommentDetail } },
   { entity: "WebSite", plural: "web-sites",
     views: { list: WebSiteList, detail: WebSiteDetail } },
+  { entity: "SiteNavigationElement", plural: "site-navigation-elements",
+    views: { list: SiteNavigationElementList, detail: SiteNavigationElementDetail } },
 ];
 
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
